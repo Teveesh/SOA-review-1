@@ -1,0 +1,27 @@
+# Eclipse IDE
+.metadata/
+.project
+.classpath
+.settings/
+.factorypath
+
+# Build output
+target/
+bin/
+out/
+build/
+
+# Maven / Gradle caches
+.mvn/
+.gradle/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
