@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS008 · Load Balancing Monitor</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top">
+  <div><h1>PS008 Marketplace Delivery Engine</h1><p class="sub">Load balancing monitor · ProductService via API Gateway</p></div>
+  <div class="modes" role="tablist">
+    <button id="m-sim" class="mode on">Demo simulation</button>
+    <button id="m-real" class="mode">Real backend</button>
+  </div>
+</header>
+<div id="banner" class="banner"></div>
+<main class="grid">
+  <section class="panel services"><h2>Services</h2><div id="svc" class="svc"></div></section>
+
+  <section class="panel arena-wrap">
+    <div class="row-h"><h2>Request flow</h2><span id="tag" class="tag"></span></div>
+    <div id="arena" class="arena">
+      <div class="node" id="n-client"><b>Client</b><small>Browser</small></div>
+      <div class="node" id="n-gw"><b>API Gateway</b><small>Load balancer</small></div>
+      <div class="col">
+        <div class="node inst i1" id="n-i1"><b id="i1-name">Instance 1</b><small id="i1-state"></small><em id="i1-count">0</em></div>
+        <div class="node inst i2" id="n-i2"><b id="i2-name">Instance 2</b><small id="i2-state"></small><em id="i2-count">0</em></div>
+      </div>
+      <div id="packets"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" data-n="5">Send requests</button>
+      <button data-n="10">Send 10</button><button data-n="50">Send 50</button><button data-n="100">Send 100</button>
+      <button id="reset" class="ghost">Reset metrics</button>
+    </div>
+    <div id="simctl" class="simctl">
+      <label><input type="checkbox" id="up1" checked> Instance 1 running</label>
+      <label><input type="checkbox" id="up2" checked> Instance 2 running</label>
+    </div>
+  </section>
+
+  <section class="panel metrics">
+    <h2>Metrics</h2>
+    <div class="stats" id="stats"></div>
+    <div class="dist"><div class="bar"><i id="b1"></i><i id="b2"></i></div>
+      <div class="legend"><span id="p1"></span><span id="p2"></span></div></div>
+  </section>
+
+  <section class="panel eureka"><h2>Eureka registry</h2><div id="reg"></div></section>
+
+  <section class="panel arch"><h2>Architecture</h2>
+    <div class="flow"><span>Client</span><u></u><span>API Gateway</span><u></u><span>Load balancer</span><u></u>
+    <div class="fork"><span class="c1">ProductService instance 1</span><span class="c2">ProductService instance 2</span></div></div>
+  </section>
+
+  <section class="panel log"><h2>Activity log</h2><div id="log" class="logbox"></div></section>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
